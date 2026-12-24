@@ -1,42 +1,43 @@
-# Surya Avirenu
+# Surya's street
 
-My personal portfolio: selected AI projects, background, and a small Night Shift game in the corner.
+My portfolio is a street you can walk along: [suryaaaaa.vercel.app](https://suryaaaaa.vercel.app). Each building is a project.
 
-## Run locally
+- **[Rooost](https://rooost.vercel.app)**: a calm task board (personal)
+- **[EmbargoAI](https://embargoai.vercel.app)**: one shared memory for AI tools (hackathon)
+- **[Smurf](https://github.com/avirenusurya/smurf)**: traces a face photo to a public post (hackathon)
 
-Requires Node.js 22 or newer.
+The arcade machine plays Night Shift, a small zombie game. For the same projects without the walking, there is a [plain page](https://suryaaaaa.vercel.app/read/).
+
+## Controls
+
+| | |
+|---|---|
+| Walk | Arrow keys or A and D |
+| Jump | Space |
+| Go in, play | E |
+| Leave | Esc |
+| Change the look | 1 to 5, or the round button at the top |
+| Sound | M |
+
+On a phone, use the buttons on the screen.
+
+## How it is made
+
+The whole street is drawn by code, with no art library or downloaded models. The only images on it are the projects' own screenshots. `src/flat/` draws the street on a 2D canvas, and one WebGL2 shader per look turns that into ink, print, paint, pixels or paper. The site is static, built with Astro and TypeScript.
+
+- `src/content.ts`: all the words and links
+- `src/flat/`: the street, its people, the rooms and the five looks
+- `src/pages/index.astro`: the street page
+- `src/pages/read.astro`: the plain page
+- `src/night.ts`, `src/tune.ts`: open Night Shift and save it some work each frame. See [NIGHT-SHIFT.md](./NIGHT-SHIFT.md)
+
+## Run it
+
+Needs Node.js 22.12 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-```sh
-npm test
-npm run build
-npm run preview
-```
-
-The development server proxies the SafeWaves demo. No credentials are required to run the site.
-
-## Edit the site
-
-- `src/content.js` — project descriptions, screenshots, links, and published results.
-- `src/App.jsx` — profile, project rows, background, contact, and theme preference.
-- `src/styles.css` and `src/dialog.css` — layout and project details.
-- `src/ProjectDialog.jsx` — shareable project details and demos.
-- `src/NightShiftCorner.jsx` — game loading and corner controls.
-
-Hover or keyboard-focus a project on desktop to preview it. Click or tap its name for details. Individual projects have addresses such as `/#project/smurf`. Escape, the close button, or browser back dismisses the details.
-
-The site supports dark and light themes, reduced motion, and phone layouts. Fonts and portfolio assets are served locally.
-
-## Night Shift
-
-The camp waits until Play. Smaller screens load the game only when its launcher is opened. Closing releases the renderer and audio; project details temporarily suspend the session. See [NIGHT-SHIFT.md](./NIGHT-SHIFT.md) for controls and the pinned build manifest.
-
-The question mark next to enlarge opens desktop and phone instructions, including Space/Enter auto-aim. Reading help pauses the game and sound. A tinted, blurred panel keeps page content separate from the transparent scene.
-
-## Deployment
-
-The site uses React and Vite. Vercel builds with `npm run build` and serves `dist`. The `api/` directory contains the same-origin SafeWaves demo handlers; its existing backend can take up to a minute to wake up. Saved demo results are labeled in the interface.
+Vercel builds every push to `main`.

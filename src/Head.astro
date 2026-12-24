@@ -1,0 +1,6 @@
+---
+import { me } from './content';
+const { title } = Astro.props, about = `${me.name}. ${me.from}. ${me.does} See Rooost, EmbargoAI and Smurf on a hand-coded street you can walk along.`;
+---
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><title>{title}</title><meta name="description" content={about} /><meta name="theme-color" content="#2b1642" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" /><meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={about} /><meta property="og:image" content={new URL('/card.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />

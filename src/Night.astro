@@ -1,0 +1,16 @@
+---
+// Night Shift in the arcade machine. Nothing of the game is loaded until someone presses Play.
+import { night } from './content';
+---
+<dialog id="night" aria-labelledby="night-name">
+  <div class="top"><h2 id="night-name">{night.name}</h2><p class="mouse">{night.keys}</p><p class="finger">{night.touch}</p><button type="button" id="night-off"><kbd aria-hidden="true">Esc</kbd>Back</button></div>
+  <div id="screen"><p role="status">Loading the camp</p></div>
+</dialog>
+<style is:global>
+  #night { border: 0; padding: 0; margin: auto; width: fit-content; max-width: 100vw; max-height: 100dvh; overflow: hidden; background: none; color: var(--hud); font: 600 1.1rem/1.3 'Zilla Slab', Georgia, serif; } #night::backdrop { background: color-mix(in srgb, var(--scrim) 95%, transparent); }
+  #night { --side: min(94vw, 100dvh - 132px, 900px); } #night .top { width: var(--side); display: flex; align-items: center; gap: 6px 22px; padding: 12px 0; } #night h2 { font: 800 2.3rem/.9 var(--head); margin: 0; white-space: nowrap; } #night .top p { font-weight: 400; margin: 0 auto 0 0; text-wrap: balance; } #night .finger { display: none; }
+  #night-off { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } #night-off:hover { color: var(--mark); } #night kbd { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 .42em; border-radius: min(var(--rad), 6px); background: var(--mark); color: var(--onm); font: 600 .92em/1 'Zilla Slab', Georgia, serif; }
+  #screen { position: relative; width: var(--side); height: var(--side); margin-bottom: 12px; } #screen night-shift { --night-shift-size: 100%; } #screen > p { position: absolute; inset: 0; display: grid; place-items: center; } #screen button.again { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--rad); background: var(--mark); color: var(--onm); font: inherit; cursor: pointer; }
+  @media (pointer: coarse) { #night .mouse, #night kbd { display: none; } #night .finger { display: block; } } @media (max-width: 860px) { #night .top { flex-wrap: wrap; } #night .top p { order: 3; width: 100%; font-size: 1.02rem; } #night-off { margin-left: auto; } }
+  @media (max-height: 500px) { #night { --side: min(94vw, 100dvh - 16px); } #night[open] { display: flex; gap: 18px; } #night .top { width: 150px; flex-direction: column; align-items: flex-start; } #screen { margin: 8px 0; } }
+</style>

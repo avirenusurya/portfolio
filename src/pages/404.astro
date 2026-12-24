@@ -1,0 +1,15 @@
+---
+import '@fontsource-variable/big-shoulders-stencil';
+import '@fontsource/zilla-slab/600.css';
+import '@fontsource/jersey-10';
+import '../themes.css';
+import Head from '../Head.astro';
+---
+<!doctype html>
+<html lang="en"><head><Head title="Wrong street" /><script is:inline>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script></head>
+  <body><main><h1>Wrong street</h1><p>Nothing at this address.</p><a href="/">Back to the right one</a></main></body></html>
+<style>
+  * { font-variant-numeric: lining-nums !important; }
+  :global([data-theme=cel]), :global(:root) { --art: url(/img/cel.webp); } :global([data-theme=riso]) { --art: url(/img/riso.webp); } :global([data-theme=summer]) { --art: url(/img/summer.webp); } :global([data-theme=pixel]) { --art: url(/img/pixel.webp); } :global([data-theme=paper]) { --art: url(/img/paper.webp); }
+  body { margin: 0; min-height: 100vh; background: var(--shade) var(--art) 20% 100% / cover; color: var(--title); font: 600 1.4rem/1.4 'Zilla Slab', serif; text-shadow: 0 0 6px var(--shade), 0 2px 16px var(--shade); } main { padding: clamp(28px, 7vw, 100px); } h1 { font: 800 clamp(3.6rem, 9vw, 8rem)/.9 var(--head); margin: 0 0 .15em; } p { margin: 0 0 1em; } a { display: inline-block; background: var(--hi); color: var(--on); padding: 11px 20px; border-radius: var(--rad); text-decoration: none; text-shadow: none; }
+</style>
